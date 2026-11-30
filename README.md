@@ -40,7 +40,8 @@ Build the android libraries for the local machine (only works on Mac)
 ```bash
 ./gradlew publishToMavenLocal
 ```
-Build and publish the `-SNAPSHOT` artifacts to Sonatype snapshots:
+The `5.1.0` build in this branch is for Maven Local. To publish a future
+`-SNAPSHOT` build to Sonatype Snapshots, first set a `-SNAPSHOT` Maven version:
 1) Verify release & deploy configuration
 ```bash
 ./gradlew jreleaserConfig
@@ -63,7 +64,7 @@ Build and publish the `-SNAPSHOT` artifacts to Sonatype snapshots:
 ```
 ### Use in other projects
 ```groovy
-dppVersion = "5.1.0-rc.1-SNAPSHOT"
+dppVersion = "5.1.0"
 dependencies {
     implementation "org.dashj.platform:dash-sdk-java:$dppVersion"
     implementation "org.dashj.platform:dash-sdk-kotlin:$dppVersion" // dpp
