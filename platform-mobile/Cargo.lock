@@ -163,7 +163,7 @@ checksum = "86fdf8605db99b54d3cd748a44c6d04df638eb5dafb219b135d0149bd0db01f6"
 
 [[package]]
 name = "app-connect-contract"
-version = "5.1.0-dev.4"
+version = "5.1.0-rc.1"
 dependencies = [
  "platform-value",
  "platform-version",
@@ -848,7 +848,7 @@ dependencies = [
 
 [[package]]
 name = "dapi-grpc"
-version = "5.1.0-dev.4"
+version = "5.1.0-rc.1"
 dependencies = [
  "dash-platform-macros",
  "futures-core",
@@ -902,7 +902,7 @@ dependencies = [
 
 [[package]]
 name = "dash-async"
-version = "5.1.0-dev.4"
+version = "5.1.0-rc.1"
 dependencies = [
  "futures",
  "thiserror 2.0.18",
@@ -913,7 +913,7 @@ dependencies = [
 
 [[package]]
 name = "dash-context-provider"
-version = "5.1.0-dev.4"
+version = "5.1.0-rc.1"
 dependencies = [
  "arc-swap",
  "dash-async",
@@ -1008,7 +1008,7 @@ dependencies = [
 
 [[package]]
 name = "dash-platform-macros"
-version = "5.1.0-dev.4"
+version = "5.1.0-rc.1"
 dependencies = [
  "heck 0.5.0",
  "quote",
@@ -1017,7 +1017,7 @@ dependencies = [
 
 [[package]]
 name = "dash-platform-queries"
-version = "5.1.0-dev.4"
+version = "5.1.0-rc.1"
 dependencies = [
  "dapi-grpc",
  "dash-context-provider",
@@ -1034,7 +1034,7 @@ dependencies = [
 
 [[package]]
 name = "dash-sdk"
-version = "5.1.0-dev.4"
+version = "5.1.0-rc.1"
 dependencies = [
  "arc-swap",
  "async-trait",
@@ -1277,7 +1277,7 @@ dependencies = [
 
 [[package]]
 name = "dashpay-contract"
-version = "5.1.0-dev.4"
+version = "5.1.0-rc.1"
 dependencies = [
  "platform-value",
  "platform-version",
@@ -1287,7 +1287,7 @@ dependencies = [
 
 [[package]]
 name = "data-contracts"
-version = "5.1.0-dev.4"
+version = "5.1.0-rc.1"
 dependencies = [
  "app-connect-contract",
  "dashpay-contract",
@@ -1309,7 +1309,7 @@ dependencies = [
 
 [[package]]
 name = "decision-proposals-contract"
-version = "5.1.0-dev.4"
+version = "5.1.0-rc.1"
 dependencies = [
  "platform-value",
  "platform-version",
@@ -1412,7 +1412,7 @@ dependencies = [
 
 [[package]]
 name = "document-history-contract"
-version = "5.1.0-dev.4"
+version = "5.1.0-rc.1"
 dependencies = [
  "platform-value",
  "platform-version",
@@ -1428,7 +1428,7 @@ checksum = "1aaf95b3e5c8f23aa320147307562d361db0ae0d51242340f558153b4eb2439b"
 
 [[package]]
 name = "dpns-contract"
-version = "5.1.0-dev.4"
+version = "5.1.0-rc.1"
 dependencies = [
  "platform-value",
  "platform-version",
@@ -1438,7 +1438,7 @@ dependencies = [
 
 [[package]]
 name = "dpp"
-version = "5.1.0-dev.4"
+version = "5.1.0-rc.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -1500,7 +1500,7 @@ dependencies = [
 
 [[package]]
 name = "dpp-json-convertible-derive"
-version = "5.1.0-dev.4"
+version = "5.1.0-rc.1"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -1509,7 +1509,7 @@ dependencies = [
 
 [[package]]
 name = "drive"
-version = "5.1.0-dev.4"
+version = "5.1.0-rc.1"
 dependencies = [
  "byteorder",
  "derive_more 1.0.0",
@@ -1537,7 +1537,7 @@ dependencies = [
 
 [[package]]
 name = "drive-proof-verifier"
-version = "5.1.0-dev.4"
+version = "5.1.0-rc.1"
 dependencies = [
  "dapi-grpc",
  "dash-context-provider",
@@ -1550,7 +1550,6 @@ dependencies = [
  "indexmap 2.14.0",
  "platform-serialization",
  "platform-serialization-derive",
- "platform-value",
  "serde",
  "sha2 0.10.8",
  "tenderdash-abci",
@@ -1987,8 +1986,8 @@ dependencies = [
 
 [[package]]
 name = "grovedb"
-version = "6.1.1"
-source = "git+https://github.com/dashpay/grovedb?rev=2cfc1ce1f8e413cb97952f4c6b81128ae5576e89#2cfc1ce1f8e413cb97952f4c6b81128ae5576e89"
+version = "7.0.0"
+source = "git+https://github.com/dashpay/grovedb?rev=5a39eaafe677632273aaac930cfab1712758dd3f#5a39eaafe677632273aaac930cfab1712758dd3f"
 dependencies = [
  "blake3",
  "grovedb-bincode",
@@ -2031,8 +2030,8 @@ dependencies = [
 
 [[package]]
 name = "grovedb-bulk-append-tree"
-version = "6.1.1"
-source = "git+https://github.com/dashpay/grovedb?rev=2cfc1ce1f8e413cb97952f4c6b81128ae5576e89#2cfc1ce1f8e413cb97952f4c6b81128ae5576e89"
+version = "7.0.0"
+source = "git+https://github.com/dashpay/grovedb?rev=5a39eaafe677632273aaac930cfab1712758dd3f#5a39eaafe677632273aaac930cfab1712758dd3f"
 dependencies = [
  "blake3",
  "grovedb-bincode",
@@ -2048,8 +2047,8 @@ dependencies = [
 
 [[package]]
 name = "grovedb-costs"
-version = "6.1.1"
-source = "git+https://github.com/dashpay/grovedb?rev=2cfc1ce1f8e413cb97952f4c6b81128ae5576e89#2cfc1ce1f8e413cb97952f4c6b81128ae5576e89"
+version = "7.0.0"
+source = "git+https://github.com/dashpay/grovedb?rev=5a39eaafe677632273aaac930cfab1712758dd3f#5a39eaafe677632273aaac930cfab1712758dd3f"
 dependencies = [
  "integer-encoding",
  "intmap",
@@ -2058,8 +2057,8 @@ dependencies = [
 
 [[package]]
 name = "grovedb-dense-fixed-sized-merkle-tree"
-version = "6.1.1"
-source = "git+https://github.com/dashpay/grovedb?rev=2cfc1ce1f8e413cb97952f4c6b81128ae5576e89#2cfc1ce1f8e413cb97952f4c6b81128ae5576e89"
+version = "7.0.0"
+source = "git+https://github.com/dashpay/grovedb?rev=5a39eaafe677632273aaac930cfab1712758dd3f#5a39eaafe677632273aaac930cfab1712758dd3f"
 dependencies = [
  "blake3",
  "grovedb-bincode",
@@ -2071,8 +2070,8 @@ dependencies = [
 
 [[package]]
 name = "grovedb-element"
-version = "6.1.1"
-source = "git+https://github.com/dashpay/grovedb?rev=2cfc1ce1f8e413cb97952f4c6b81128ae5576e89#2cfc1ce1f8e413cb97952f4c6b81128ae5576e89"
+version = "7.0.0"
+source = "git+https://github.com/dashpay/grovedb?rev=5a39eaafe677632273aaac930cfab1712758dd3f#5a39eaafe677632273aaac930cfab1712758dd3f"
 dependencies = [
  "grovedb-bincode",
  "grovedb-bincode-derive",
@@ -2086,8 +2085,8 @@ dependencies = [
 
 [[package]]
 name = "grovedb-epoch-based-storage-flags"
-version = "6.1.1"
-source = "git+https://github.com/dashpay/grovedb?rev=2cfc1ce1f8e413cb97952f4c6b81128ae5576e89#2cfc1ce1f8e413cb97952f4c6b81128ae5576e89"
+version = "7.0.0"
+source = "git+https://github.com/dashpay/grovedb?rev=5a39eaafe677632273aaac930cfab1712758dd3f#5a39eaafe677632273aaac930cfab1712758dd3f"
 dependencies = [
  "grovedb-costs",
  "hex",
@@ -2098,8 +2097,8 @@ dependencies = [
 
 [[package]]
 name = "grovedb-merk"
-version = "6.1.1"
-source = "git+https://github.com/dashpay/grovedb?rev=2cfc1ce1f8e413cb97952f4c6b81128ae5576e89#2cfc1ce1f8e413cb97952f4c6b81128ae5576e89"
+version = "7.0.0"
+source = "git+https://github.com/dashpay/grovedb?rev=5a39eaafe677632273aaac930cfab1712758dd3f#5a39eaafe677632273aaac930cfab1712758dd3f"
 dependencies = [
  "blake3",
  "byteorder",
@@ -2120,8 +2119,8 @@ dependencies = [
 
 [[package]]
 name = "grovedb-merkle-mountain-range"
-version = "6.1.1"
-source = "git+https://github.com/dashpay/grovedb?rev=2cfc1ce1f8e413cb97952f4c6b81128ae5576e89#2cfc1ce1f8e413cb97952f4c6b81128ae5576e89"
+version = "7.0.0"
+source = "git+https://github.com/dashpay/grovedb?rev=5a39eaafe677632273aaac930cfab1712758dd3f#5a39eaafe677632273aaac930cfab1712758dd3f"
 dependencies = [
  "blake3",
  "grovedb-bincode",
@@ -2131,16 +2130,16 @@ dependencies = [
 
 [[package]]
 name = "grovedb-path"
-version = "6.1.1"
-source = "git+https://github.com/dashpay/grovedb?rev=2cfc1ce1f8e413cb97952f4c6b81128ae5576e89#2cfc1ce1f8e413cb97952f4c6b81128ae5576e89"
+version = "7.0.0"
+source = "git+https://github.com/dashpay/grovedb?rev=5a39eaafe677632273aaac930cfab1712758dd3f#5a39eaafe677632273aaac930cfab1712758dd3f"
 dependencies = [
  "hex",
 ]
 
 [[package]]
 name = "grovedb-private-document-store"
-version = "6.1.1"
-source = "git+https://github.com/dashpay/grovedb?rev=2cfc1ce1f8e413cb97952f4c6b81128ae5576e89#2cfc1ce1f8e413cb97952f4c6b81128ae5576e89"
+version = "7.0.0"
+source = "git+https://github.com/dashpay/grovedb?rev=5a39eaafe677632273aaac930cfab1712758dd3f#5a39eaafe677632273aaac930cfab1712758dd3f"
 dependencies = [
  "blake3",
  "grovedb-bulk-append-tree",
@@ -2151,8 +2150,8 @@ dependencies = [
 
 [[package]]
 name = "grovedb-query"
-version = "6.1.1"
-source = "git+https://github.com/dashpay/grovedb?rev=2cfc1ce1f8e413cb97952f4c6b81128ae5576e89#2cfc1ce1f8e413cb97952f4c6b81128ae5576e89"
+version = "7.0.0"
+source = "git+https://github.com/dashpay/grovedb?rev=5a39eaafe677632273aaac930cfab1712758dd3f#5a39eaafe677632273aaac930cfab1712758dd3f"
 dependencies = [
  "byteorder",
  "ed",
@@ -2165,8 +2164,8 @@ dependencies = [
 
 [[package]]
 name = "grovedb-version"
-version = "6.1.1"
-source = "git+https://github.com/dashpay/grovedb?rev=2cfc1ce1f8e413cb97952f4c6b81128ae5576e89#2cfc1ce1f8e413cb97952f4c6b81128ae5576e89"
+version = "7.0.0"
+source = "git+https://github.com/dashpay/grovedb?rev=5a39eaafe677632273aaac930cfab1712758dd3f#5a39eaafe677632273aaac930cfab1712758dd3f"
 dependencies = [
  "thiserror 2.0.18",
  "versioned-feature-core",
@@ -2174,8 +2173,8 @@ dependencies = [
 
 [[package]]
 name = "grovedb-visualize"
-version = "6.1.1"
-source = "git+https://github.com/dashpay/grovedb?rev=2cfc1ce1f8e413cb97952f4c6b81128ae5576e89#2cfc1ce1f8e413cb97952f4c6b81128ae5576e89"
+version = "7.0.0"
+source = "git+https://github.com/dashpay/grovedb?rev=5a39eaafe677632273aaac930cfab1712758dd3f#5a39eaafe677632273aaac930cfab1712758dd3f"
 dependencies = [
  "hex",
  "itertools 0.14.0",
@@ -2629,7 +2628,7 @@ dependencies = [
 
 [[package]]
 name = "json-schema-compatibility-validator"
-version = "5.1.0-dev.4"
+version = "5.1.0-rc.1"
 dependencies = [
  "json-patch",
  "once_cell",
@@ -2715,7 +2714,7 @@ dependencies = [
 
 [[package]]
 name = "keyword-search-contract"
-version = "5.1.0-dev.4"
+version = "5.1.0-rc.1"
 dependencies = [
  "platform-value",
  "platform-version",
@@ -2788,7 +2787,7 @@ dependencies = [
 
 [[package]]
 name = "masternode-reward-shares-contract"
-version = "5.1.0-dev.4"
+version = "5.1.0-rc.1"
 dependencies = [
  "platform-value",
  "platform-version",
@@ -2835,7 +2834,7 @@ dependencies = [
 
 [[package]]
 name = "moderation-charters-contract"
-version = "5.1.0-dev.4"
+version = "5.1.0-rc.1"
 dependencies = [
  "platform-value",
  "platform-version",
@@ -3235,7 +3234,7 @@ dependencies = [
 
 [[package]]
 name = "platform-encryption"
-version = "5.1.0-dev.4"
+version = "5.1.0-rc.1"
 dependencies = [
  "aes 0.8.4",
  "cbc",
@@ -3248,7 +3247,7 @@ dependencies = [
 
 [[package]]
 name = "platform-mobile"
-version = "5.1.0-dev.4"
+version = "5.1.0-rc.1"
 dependencies = [
  "async-trait",
  "base64 0.13.1",
@@ -3294,7 +3293,7 @@ dependencies = [
 
 [[package]]
 name = "platform-serialization"
-version = "5.1.0-dev.4"
+version = "5.1.0-rc.1"
 dependencies = [
  "grovedb-bincode",
  "platform-version",
@@ -3302,7 +3301,7 @@ dependencies = [
 
 [[package]]
 name = "platform-serialization-derive"
-version = "5.1.0-dev.4"
+version = "5.1.0-rc.1"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -3312,7 +3311,7 @@ dependencies = [
 
 [[package]]
 name = "platform-value"
-version = "5.1.0-dev.4"
+version = "5.1.0-rc.1"
 dependencies = [
  "base64 0.22.1",
  "bs58",
@@ -3333,7 +3332,7 @@ dependencies = [
 
 [[package]]
 name = "platform-version"
-version = "5.1.0-dev.4"
+version = "5.1.0-rc.1"
 dependencies = [
  "ferment-macro",
  "grovedb-bincode",
@@ -3345,7 +3344,7 @@ dependencies = [
 
 [[package]]
 name = "platform-versioning"
-version = "5.1.0-dev.4"
+version = "5.1.0-rc.1"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -3675,7 +3674,7 @@ dependencies = [
 
 [[package]]
 name = "rs-dapi-client"
-version = "5.1.0-dev.4"
+version = "5.1.0-rc.1"
 dependencies = [
  "backon",
  "chrono",
@@ -4016,7 +4015,7 @@ checksum = "d66dc143e6b11c1eddc06d5c423cfc97062865baf299914ab64caa38182078fe"
 
 [[package]]
 name = "simple-signer"
-version = "5.1.0-dev.4"
+version = "5.1.0-rc.1"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -4370,7 +4369,7 @@ checksum = "1f3ccbac311fea05f86f61904b462b55fb3df8837a366dfc601a0161d0532f20"
 
 [[package]]
 name = "token-history-contract"
-version = "5.1.0-dev.4"
+version = "5.1.0-rc.1"
 dependencies = [
  "platform-value",
  "platform-version",
@@ -4380,7 +4379,7 @@ dependencies = [
 
 [[package]]
 name = "token-market-contract"
-version = "5.1.0-dev.4"
+version = "5.1.0-rc.1"
 dependencies = [
  "platform-value",
  "platform-version",
@@ -4900,7 +4899,7 @@ dependencies = [
 
 [[package]]
 name = "wallet-utils-contract"
-version = "5.1.0-dev.4"
+version = "5.1.0-rc.1"
 dependencies = [
  "platform-value",
  "platform-version",
@@ -5182,7 +5181,7 @@ checksum = "1ebf944e87a7c253233ad6766e082e3cd714b5d03812acc24c318f549614536e"
 
 [[package]]
 name = "withdrawals-contract"
-version = "5.1.0-dev.4"
+version = "5.1.0-rc.1"
 dependencies = [
  "num_enum 0.5.11",
  "platform-value",
