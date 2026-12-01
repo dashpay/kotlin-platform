@@ -1,0 +1,117 @@
+name: Publish SDK to GitHub Packages
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type publish to upload the current main version'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: publish-github-packages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confirm manual publication from main
+        env:
+          CONFIRM: ${{ inputs.confirm }}
+        run: |
+          test "$GITHUB_REF" = 'refs/heads/main'
+          test "$CONFIRM" = 'publish'
+
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+
+      - name: Install Android NDK
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install 'ndk;29.0.14206865'
+          echo "ANDROID_NDK_ROOT=$ANDROID_HOME/ndk/29.0.14206865" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/29.0.14206865" >> "$GITHUB_ENV"
+
+      - name: Cache Gradle packages
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-
+
+      - name: Clone pinned Platform source
+        run: |
+          git clone --branch ferment-5.1.0-rc.1 https://github.com/HashEngineering/platform.git ../platform
+          git -C ../platform checkout --detach "$(cat platform-revision.txt)"
+
+      - name: Clone rs-x11-hash
+        run: git clone --branch feat/add-android-support https://github.com/hashengineering/rs-x11-hash.git ../rs-x11-hash
+
+      - name: Install SWIG and protoc
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y swig
+          PROTOC_VERSION=25.3
+          PROTOC_SHA256='f853e691868d0557425ea290bf7ba6384eef2fa9b04c323afab49a770ba9da80'
+          ZIP_FILE="protoc-${PROTOC_VERSION}-linux-x86_64.zip"
+          curl -fL -o "$ZIP_FILE" "https://github.com/protocolbuffers/protobuf/releases/download/v${PROTOC_VERSION}/${ZIP_FILE}"
+          echo "${PROTOC_SHA256}  ${ZIP_FILE}" | sha256sum --check
+          PROTOC_TMP=$(mktemp -d)
+          unzip -n "$ZIP_FILE" -d "$PROTOC_TMP"
+          mkdir -p "$HOME/.local/bin" "$HOME/.local/include"
+          cp --update=none "$PROTOC_TMP/bin/protoc" "$HOME/.local/bin/protoc"
+          chmod +x "$HOME/.local/bin/protoc"
+          cp -r --update=none "$PROTOC_TMP/include/." "$HOME/.local/include/"
+          rm -rf "$PROTOC_TMP" "$ZIP_FILE"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          echo "PROTOC_INCLUDE=$HOME/.local/include" >> "$GITHUB_ENV"
+
+      - name: Install Rust build tools and Android targets
+        run: |
+          cargo install cbindgen --version 0.29.0 --locked
+          cargo install cargo-ndk --version 4.1.2 --locked
+          rustup toolchain install nightly-2026-09-24 --profile minimal --component rust-src
+          rustup target add aarch64-linux-android x86_64-linux-android --toolchain nightly-2026-09-24
+
+      - name: Build SDK publications
+        run: ./gradlew build -x test -PskipDetekt -PskipSigning
+
+      - name: Verify Android native libraries
+        run: |
+          ./scripts/verify-16kb-alignment.sh
+          aar=dash-sdk-android/build/outputs/aar/dash-sdk-android-release.aar
+          test -s "$aar"
+          unzip -Z1 "$aar" > "$RUNNER_TEMP/sdk-aar-entries.txt"
+          for abi in arm64-v8a x86_64; do
+            grep -Fxq "jni/$abi/libsdklib.so" "$RUNNER_TEMP/sdk-aar-entries.txt"
+          done
+
+      - name: Publish three SDK artifacts to GitHub Packages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ./gradlew \
+            :dash-sdk-java:publishMavenJavaPublicationToGitHubPackagesRepository \
+            :dpp:publishMavenJavaPublicationToGitHubPackagesRepository \
+            :dash-sdk-android:publishReleasePublicationToGitHubPackagesRepository \
+            -PenableGitHubPackagesPublishing=true -PskipSigning -PskipDetekt

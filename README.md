@@ -62,6 +62,41 @@ The `5.1.0` build in this branch is for Maven Local. To publish a future
 ```bash
 ./gradlew jreleaserDeploy
 ```
+
+### GitHub Packages publication
+
+GitHub Packages uses the existing `org.dashj.platform` Maven publications:
+
+| Module | Maven artifact | Format |
+| --- | --- | --- |
+| `dash-sdk-java` | `org.dashj.platform:dash-sdk-java:5.1.0` | JAR |
+| `dpp` | `org.dashj.platform:dash-sdk-kotlin:5.1.0` | JAR |
+| `dash-sdk-android` | `org.dashj.platform:dash-sdk-android:5.1.0` | release AAR |
+
+The [manual publish workflow](.github/workflows/publish-github-packages.yml) runs only
+from `main` after its operator types `publish`. It builds and verifies the Android
+native libraries before uploading with the workflow's `GITHUB_TOKEN` (`packages: write`).
+Merging this configuration does not publish a package. The version remains `5.1.0`.
+
+For a deliberate local upload, use a GitHub personal access token **(classic)** with
+`write:packages` and access to `dashpay/kotlin-platform`. Supply credentials through
+environment variables; do not commit them:
+
+```bash
+export GITHUB_ACTOR=YOUR_GITHUB_USERNAME
+export GITHUB_TOKEN=YOUR_CLASSIC_PAT
+./gradlew \
+  :dash-sdk-java:publishMavenJavaPublicationToGitHubPackagesRepository \
+  :dpp:publishMavenJavaPublicationToGitHubPackagesRepository \
+  :dash-sdk-android:publishReleasePublicationToGitHubPackagesRepository \
+  -PenableGitHubPackagesPublishing=true -PskipSigning
+```
+
+The opt-in property adds only the GitHub Packages destination. Without it, the
+existing `./gradlew publish` stages artifacts locally for JReleaser/Sonatype and
+does not contact GitHub Packages. The GitHub upload command uses only the named
+GitHub Packages publication tasks, so it does not run `jreleaserDeploy`.
+
 ### Use in other projects
 ```groovy
 dppVersion = "5.1.0"
@@ -71,6 +106,29 @@ dependencies {
     implementation "org.dashj.platform:dash-sdk-android:$dppVersion" // for android only
 }
 ```
+
+For `dash-wallet`, add the authenticated Maven repository to its Gradle repository
+configuration (for example, `dependencyResolutionManagement.repositories` in
+`settings.gradle`), ahead of resolving the three dependencies above:
+
+```groovy
+maven {
+    url = uri('https://maven.pkg.github.com/dashpay/kotlin-platform')
+    credentials {
+        username = System.getenv('GITHUB_ACTOR')
+        password = System.getenv('GITHUB_TOKEN')
+    }
+    content { includeGroup('org.dashj.platform') }
+}
+```
+
+For local `dash-wallet` builds, set `GITHUB_ACTOR` to your GitHub username and
+`GITHUB_TOKEN` to a personal access token **(classic)** with `read:packages` and
+access to the package repository. GitHub Packages requires authentication even
+when the Maven package is public. A `dash-wallet` GitHub Actions job can use its
+own `GITHUB_TOKEN` with `packages: read` only if that repository has been granted
+read access to the package; otherwise supply an authorized classic PAT as a
+repository secret. Do not put tokens in the build script or tracked properties.
 
 ### Operating Systems
 Currently only building for Android on a Mac is supported.

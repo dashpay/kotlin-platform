@@ -28,3 +28,26 @@ allprojects {
 
     group = 'org.dashj.platform'
 }
+
+// Opt in only for the GitHub Packages publish command. The existing `publish`
+// command must continue to stage artifacts solely for JReleaser/Sonatype.
+subprojects {
+    if (name in ['dash-sdk-java', 'dpp', 'dash-sdk-android']) {
+        plugins.withId('maven-publish') {
+            if (findProperty('enableGitHubPackagesPublishing') == 'true') {
+                publishing {
+                    repositories {
+                        maven {
+                            name = 'GitHubPackages'
+                            url = uri('https://maven.pkg.github.com/dashpay/kotlin-platform')
+                            credentials {
+                                username = providers.environmentVariable('GITHUB_ACTOR').orNull
+                                password = providers.environmentVariable('GITHUB_TOKEN').orNull
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
